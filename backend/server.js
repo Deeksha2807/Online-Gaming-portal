@@ -1,8 +1,6 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
-import path from 'path';
-import { fileURLToPath } from 'url';
 import connectDB from './config/db.js';
 import authRoutes from './routes/auth.js';
 import gameRoutes from './routes/games.js';
@@ -26,18 +24,10 @@ app.use('/api/auth', authRoutes);
 app.use('/api/games', gameRoutes);
 app.use('/api/reviews', reviewRoutes);
 
-if (process.env.NODE_ENV === 'production') {
-    const __dirname = path.dirname(fileURLToPath(import.meta.url));
-    app.use(express.static(path.join(__dirname, '../frontend/dist')));
-
-    app.get('*', (req, res) => {
-        res.sendFile(path.resolve(__dirname, '../frontend', 'dist', 'index.html'));
-    });
-} else {
-    app.get('/', (req, res) => {
-        res.json({ message: '🎮 Welcome to Gamers Portal API' });
-    });
-}
+// Root route
+app.get('/', (req, res) => {
+    res.json({ message: '🎮 Welcome to Gamers Portal API' });
+});
 
 // Error handling middleware
 app.use((err, req, res, next) => {

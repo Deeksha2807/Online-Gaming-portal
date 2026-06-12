@@ -1,8 +1,9 @@
 services:
   - type: web
-    name: gamers-portal
+    name: gamers-portal-api
     env: node
-    buildCommand: npm run build
+    rootDir: backend
+    buildCommand: npm install
     startCommand: npm start
     envVars:
       - key: NODE_ENV
